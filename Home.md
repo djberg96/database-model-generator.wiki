@@ -1,3 +1,8 @@
+## Description
+The oracle-model-generator library is a Ruby library for generating an ActiveRecord model from an existing Oracle table. This will install an "omg" executable that you can use from the command line.
+
+This is aimed at Rails users who are not developing green field applications, but instead are constrained by an existing Oracle database they must conform to.
+
 ## Synopsis
 
 Using the command line tool:
