@@ -93,3 +93,7 @@ class TC_Location < Test::Unit::TestCase
   # ... and so on.
 end
 ```
+
+## Maintainer Wanted
+
+I haven't used Oracle in years, and would like to turn it over to someone who is has use for it and is willing to maintain and update it as needed.
