@@ -15,7 +15,7 @@ table name and belongs_to relationships defined.
 
 If your LOCATIONS table looks like this:
 
-```
+```sql
   create table locations(
     location_id number(4,0) primary key,
     street_address varchar2(40), 
@@ -30,7 +30,7 @@ If your LOCATIONS table looks like this:
 
 The omg library will generate this:
 
-```
+```ruby
   class Location < ActiveRecord::Base
     set_table_name :locations
     set_primary_key :location_id
@@ -58,7 +58,7 @@ The omg library will generate this:
   It will also generate a corresponding test file using test-unit 2 by default.
   For the above example you will see some tests like this:
 
-```
+```ruby
 class TC_Location < Test::Unit::TestCase
   def setup
     @location = Location.new
