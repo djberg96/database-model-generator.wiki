@@ -116,17 +116,19 @@ Available options for the Database Model Generator are:
   -c, --class    => Class name for the generated table (optional)
 ```
 
-  Database Connection Examples:
+### Database Connection Examples:
 
-    # Oracle (traditional):
-    dmg -T oracle -d localhost:1521/XE -u scott -p tiger -t users
+```bash
+# Oracle (traditional):
+dmg -T oracle -d localhost:1521/XE -u scott -p tiger -t users
 
-    # SQL Server:
-    dmg -T sqlserver -s localhost -P 1433 -d mydb -u sa -p password -t users
+# SQL Server:
+dmg -T sqlserver -s localhost -P 1433 -d mydb -u sa -p password -t users
 
-    # Auto-detection (Oracle if no server specified, SQL Server if server specified):
-    dmg -d localhost:1521/XE -u scott -p tiger -t users        # Oracle
-    dmg -s localhost -d mydb -u sa -p password -t users        # SQL Server
+# Auto-detection (Oracle if no server specified, SQL Server if server specified):
+dmg -d localhost:1521/XE -u scott -p tiger -t users        # Oracle
+dmg -s localhost -d mydb -u sa -p password -t users        # SQL Server
+```
 
 If no user or password are supplied, then the generator will attempt to glean that information using a combination of the database name and your .dbrc file. If that cannot be found, then an error is raised.
 
