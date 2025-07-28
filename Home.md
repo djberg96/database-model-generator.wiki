@@ -97,6 +97,61 @@ class TC_Location < Test::Unit::TestCase
 end
 ```
 
-## Maintainer Wanted
+## Options
+Available options for the Database Model Generator are:
+```
+  -h, --help     => Display the help text you're looking at now.
+  -t, --table    => The name of the table you wish to model.
+  -v, --view     => The name of the view you wish to model.
+  -o, --output   => The name of the file to create.
+  -u, --user     => The username used to establish a connection to the database.
+  -p, --password => The password used to establish a connection to the database.
+  -d, --database => The name of the database to connect to.
+  -s, --server   => The database server hostname (for SQL Server).
+  -P, --port     => The database server port (default: 1433 for SQL Server).
+  -T, --type     => Database type: 'oracle' or 'sqlserver' (auto-detected if not specified).
+  -r, --rails    => The version of rails you're using (2 or higher).
+  -x, --tests    => Generate tests using testunit, minitest or rspec.
+  -c, --class    => Class name for the generated table (optional)
+```
 
-I haven't used Oracle in years, and would like to turn it over to someone who is has use for it and is willing to maintain and update it as needed.
+  Database Connection Examples:
+
+    # Oracle (traditional):
+    dmg -T oracle -d localhost:1521/XE -u scott -p tiger -t users
+
+    # SQL Server:
+    dmg -T sqlserver -s localhost -P 1433 -d mydb -u sa -p password -t users
+
+    # Auto-detection (Oracle if no server specified, SQL Server if server specified):
+    dmg -d localhost:1521/XE -u scott -p tiger -t users        # Oracle
+    dmg -s localhost -d mydb -u sa -p password -t users        # SQL Server
+
+    If no user or password are supplied, then the generator will attempt to glean that
+    information using a combination of the database name and your .dbrc file.
+    If that cannot be found, then an error is raised.
+
+    If no output file is supplied then the file generated will match the name
+    of the table, minus the 's' if present, with a .rb extension. This is lazy,
+    but it is orders of magnitude easier for you to rename a file than it is
+    for me to deal with all possible permutations. Note that the output file
+    name is also used as the basis for the class name.
+
+    If no tests option is specified then a test file, using test-unit 2, will
+    be generated that includes some basic tests to backup the builtin
+    validations. Legal options are 'testunit', 'minitest', 'rspec', or 'none'.
+    If you specify 'none', then no test file is generated.
+
+    Examples:
+
+    # Create a User model for the users table (current rails)
+    dmg -d some_database -u scott -p tiger -t users
+
+    # Create a User model for the users table (rails 2)
+    dmg -d some_database -r 2 -u scott -p tiger -t users
+
+    # Same thing, using dbi-dbrc behind the scenes
+    dmg -d some_database -t users
+
+    # Create a Lily model for the lilies table, and specify the output file.
+    dmg -d some_database -u scott -p tiger -t lilies -o lily.rb
