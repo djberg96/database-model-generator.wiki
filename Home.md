@@ -131,7 +131,9 @@ If no user or password are supplied, then the generator will attempt to glean th
 
 If no output file is supplied then the file generated will match the name of the table, minus the 's' if present, with a .rb extension. This is lazy, but it is orders of magnitude easier for you to rename a file than it is for me to deal with all possible permutations. Note that the output file name is also used as the basis for the class name.
 
-If no tests option is specified then a test file, using test-unit 2, will be generated that includes some basic tests to backup the builtin validations. Legal options are 'testunit', 'minitest', 'rspec', or 'none'. If you specify 'none', then no test file is generated.
+If no tests option is specified then a spec file (rspec 3), will be generated that includes some basic tests to backup the builtin validations. Legal options are 'testunit', 'minitest', 'rspec', or 'none'. If you specify 'none', then no test file is generated.
+
+Note that this used to default to test-unit, but currently now defaults to rspec.
 
 ## Examples:
 
