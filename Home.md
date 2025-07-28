@@ -58,8 +58,9 @@ The omg library will generate this:
   end
 ```
 
-  It will also generate a corresponding test file using test-unit 2 by default.
-  For the above example you will see some tests like this:
+It will also generate a corresponding test file, normally rspec, but here's a test-unit version.
+
+For the above example you will see some tests like this:
 
 ```ruby
 class TC_Location < Test::Unit::TestCase
