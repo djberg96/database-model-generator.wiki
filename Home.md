@@ -1,13 +1,16 @@
 ## Description
-The oracle-model-generator library is a Ruby library for generating an ActiveRecord model from an existing Oracle table. This will install an "omg" executable that you can use from the command line.
+The database-model-generator library is a Ruby library for generating an ActiveRecord model from an existing database table. This will install a "dmg" executable that you can use from the command line.
 
-This is aimed at Rails users who are not developing green field applications, but instead are constrained by an existing Oracle database they must conform to.
+This is aimed at Rails users who are not developing green field applications, but instead are constrained by an existing database they must model.
+
+## History
+This gem was originally called "oracle-model-generator" because that was the only vendor it supported. However, I have since added SQLServer support and plan to add PostgreSQL support.
 
 ## Synopsis
 
 Using the command line tool:
 
-`omg -d your_database -t locations -u some_user -p some_password`
+`dmg -T oracle -d your_database -t locations -u some_user -p some_password`
 
 The above command results in a file called "location.rb". This is an
 ActiveRecord model declaration, with all validations, primary keys,
