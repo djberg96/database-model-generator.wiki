@@ -127,23 +127,15 @@ Available options for the Database Model Generator are:
     dmg -d localhost:1521/XE -u scott -p tiger -t users        # Oracle
     dmg -s localhost -d mydb -u sa -p password -t users        # SQL Server
 
-    If no user or password are supplied, then the generator will attempt to glean that
-    information using a combination of the database name and your .dbrc file.
-    If that cannot be found, then an error is raised.
+If no user or password are supplied, then the generator will attempt to glean that information using a combination of the database name and your .dbrc file. If that cannot be found, then an error is raised.
 
-    If no output file is supplied then the file generated will match the name
-    of the table, minus the 's' if present, with a .rb extension. This is lazy,
-    but it is orders of magnitude easier for you to rename a file than it is
-    for me to deal with all possible permutations. Note that the output file
-    name is also used as the basis for the class name.
+If no output file is supplied then the file generated will match the name of the table, minus the 's' if present, with a .rb extension. This is lazy, but it is orders of magnitude easier for you to rename a file than it is for me to deal with all possible permutations. Note that the output file name is also used as the basis for the class name.
 
-    If no tests option is specified then a test file, using test-unit 2, will
-    be generated that includes some basic tests to backup the builtin
-    validations. Legal options are 'testunit', 'minitest', 'rspec', or 'none'.
-    If you specify 'none', then no test file is generated.
+If no tests option is specified then a test file, using test-unit 2, will be generated that includes some basic tests to backup the builtin validations. Legal options are 'testunit', 'minitest', 'rspec', or 'none'. If you specify 'none', then no test file is generated.
 
-    Examples:
+## Examples:
 
+```bash
     # Create a User model for the users table (current rails)
     dmg -d some_database -u scott -p tiger -t users
 
@@ -155,3 +147,4 @@ Available options for the Database Model Generator are:
 
     # Create a Lily model for the lilies table, and specify the output file.
     dmg -d some_database -u scott -p tiger -t lilies -o lily.rb
+```
